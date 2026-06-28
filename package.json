@@ -1,0 +1,41 @@
+{
+  "name": "@dafandikri/agent-harness",
+  "version": "0.1.0",
+  "description": "Model-agnostic, always-current agentic-development harness. One command scaffolds memory, skills, sub-agents, orchestration tools, and an optional terminal env into any project.",
+  "type": "module",
+  "bin": {
+    "harness": "bin/harness.mjs"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "templates",
+    "harness.config.json",
+    "manifest.json",
+    "VERSION"
+  ],
+  "scripts": {
+    "test": "node --test \"test/**/*.test.mjs\"",
+    "test:cov": "node --test --experimental-test-coverage --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 --test-coverage-exclude=\"test/**\" --test-coverage-exclude=\"bin/**\" --test-coverage-exclude=\"templates/**\" --test-coverage-exclude=\"lib/io.mjs\" --test-coverage-exclude=\"lib/log.mjs\" \"test/**/*.test.mjs\"",
+    "test:perf": "node --test \"test/**/*.perf.mjs\"",
+    "test:mutation": "stryker run",
+    "check": "npm run test:cov && npm run test:perf"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "^8.7.1"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT",
+  "author": "dafandikri",
+  "keywords": [
+    "agent",
+    "harness",
+    "agentic",
+    "skills",
+    "claude-code",
+    "codex",
+    "model-agnostic"
+  ]
+}

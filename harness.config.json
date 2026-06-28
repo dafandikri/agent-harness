@@ -1,0 +1,78 @@
+{
+  "$comment": "The curated 'latest trends' manifest. Bump this + VERSION to ship new practices. `harness update` propagates it into downstream projects. Each entry records the workflow chapter it came from so the lineage stays auditable.",
+  "version": "0.1.0",
+  "skills": [
+    {
+      "name": "lavish",
+      "source": "kunchenguid/lavish-axi",
+      "skill": "lavish",
+      "chapter": "Planning with interactive artifacts (24:25)",
+      "purpose": "Open AI-generated HTML artifacts in a local browser for an annotate-and-iterate human/agent loop."
+    },
+    {
+      "name": "axi",
+      "source": "kunchenguid/lavish-axi",
+      "skill": "axi",
+      "chapter": "Agent ergonomics (22:12)",
+      "purpose": "Authoring guidelines for token-efficient, agent-ergonomic CLI tools. Principles general; validated on Sonnet only.",
+      "loadBearing": false
+    },
+    {
+      "name": "no-mistakes",
+      "source": "kunchenguid/no-mistakes",
+      "skill": "no-mistakes",
+      "chapter": "Validating code changes (28:29)",
+      "purpose": "Local git proxy quality gate: review -> test -> docs -> lint -> push -> PR -> CI, driven by the agent."
+    }
+  ],
+  "tools": [
+    {
+      "name": "treehouse",
+      "repo": "kunchenguid/treehouse",
+      "chapter": "Parallel worktrees and agents (36:20)",
+      "purpose": "Reusable pool of clean git worktrees so agents get instant isolation without losing build cache.",
+      "requires": ["git"]
+    },
+    {
+      "name": "firstmate",
+      "repo": "kunchenguid/firstmate",
+      "chapter": "First mate (40:23)",
+      "purpose": "Turn one agent into a supervisor that dispatches crewmate agents across tmux windows + worktrees.",
+      "requires": ["tmux", "git"]
+    },
+    {
+      "name": "gnhf",
+      "repo": "kunchenguid/gnhf",
+      "chapter": "Long running tasks (33:12)",
+      "purpose": "Run an agent in autonomous loops with per-iteration commits, token budgets, and stop conditions.",
+      "requires": ["git"]
+    }
+  ],
+  "terminal": [
+    {
+      "name": "wezterm",
+      "chapter": "WezTerm and my lua config (03:49)",
+      "purpose": "GPU terminal with lua config.",
+      "install": "https://wezterm.org"
+    },
+    {
+      "name": "tmux",
+      "chapter": "What is tmux (05:09)",
+      "purpose": "Terminal multiplexer. Required by firstmate.",
+      "install": "https://github.com/tmux/tmux/wiki"
+    },
+    {
+      "name": "neovim",
+      "chapter": "Neovim as editor (07:18)",
+      "purpose": "Modal editor for terminal-native workflow.",
+      "install": "https://neovim.io"
+    },
+    {
+      "name": "opensuperwhisper",
+      "chapter": "Voice input (20:27)",
+      "purpose": "Local voice-to-text for dictating to agents (macOS).",
+      "install": "https://github.com/starmel/OpenSuperWhisper",
+      "platform": "darwin"
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+node_modules/
+.DS_Store
+*.log
+.agent-harness/backups/
+coverage/
+reports/
+.stryker-tmp/
+*.tgz

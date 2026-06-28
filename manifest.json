@@ -1,0 +1,23 @@
+{
+  "$comment": "Per-path layer tags enforce the update data contract. `harness update apply` regenerates SYSTEM paths and never touches USER paths. Globs are matched against paths in a harnessed project (relative to its root).",
+  "version": "0.1.0",
+  "user": [
+    "AGENTS.md",
+    ".agent-harness/memory/**",
+    ".agents/skills/**/SKILL.md::user-authored",
+    "docs/specs/**"
+  ],
+  "system": [
+    "CLAUDE.md",
+    "GEMINI.md",
+    "QWEN.md",
+    ".github/copilot-instructions.md",
+    ".agent-harness/install.json",
+    ".agents/commands/**"
+  ],
+  "notes": {
+    "AGENTS.md": "User Layer. Seeded once from templates/core/AGENTS.md, then owned by the project. Never regenerated.",
+    "pointers": "System Layer. Always regenerable from the canonical AGENTS.md via the registry.",
+    "skills": "Starter skills are seeded once; user edits make them User Layer. External skills are managed by `npx skills`, not by update apply."
+  }
+}

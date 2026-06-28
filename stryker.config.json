@@ -1,0 +1,22 @@
+{
+  "$schema": "./node_modules/@stryker-mutator/core/schema/stryker-schema.json",
+  "_comment": "Mutation testing: prove the tests actually detect behavior changes, not just execute lines. Uses the command runner so it drives the native node:test suite directly.",
+  "testRunner": "command",
+  "commandRunner": {
+    "command": "node --test \"test/**/*.test.mjs\""
+  },
+  "coverageAnalysis": "off",
+  "mutate": [
+    "lib/plan.mjs",
+    "lib/registry.mjs",
+    "lib/doctor.mjs",
+    "lib/init.mjs",
+    "lib/update.mjs",
+    "lib/skills.mjs"
+  ],
+  "reporters": ["clear-text", "progress", "html"],
+  "htmlReporter": { "fileName": "reports/mutation/index.html" },
+  "thresholds": { "high": 90, "low": 80, "break": 80 },
+  "tempDirName": ".stryker-tmp",
+  "cleanTempDir": true
+}
