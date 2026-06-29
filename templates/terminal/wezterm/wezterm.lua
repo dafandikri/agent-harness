@@ -2,73 +2,116 @@
 -- Apply: mkdir -p ~/.config/wezterm && cp wezterm/wezterm.lua ~/.config/wezterm/wezterm.lua
 -- WezTerm hot-reloads this file on save.
 --
--- Dark + colorful (Catppuccin Mocha), transparent w/ macOS blur, and cmux/tmux-style
--- leader keybindings driving WezTerm's NATIVE multiplexing.
+-- Theme: dark + colorful base (Catppuccin Mocha) with a blue (#4C8DFF) accent,
+-- transparent w/ macOS blur.
+--
+-- Hierarchy:  PROJECT (workspace) → TABS → PANES
+--   Cmd     = project + tab management (macOS-native layer)
+--   Ctrl+a  = pane management (tmux muscle memory; mirror in tmux/tmux.conf)
 
 local wezterm = require("wezterm")
 local act = wezterm.action
 local config = wezterm.config_builder()
 
+local ACCENT = "#4C8DFF"
+
 -- ── Appearance ──────────────────────────────────────────────
-config.color_scheme = "Catppuccin Mocha"      -- dark base, vibrant accents
+config.color_scheme = "Catppuccin Mocha"          -- dark, colorful ANSI base
 config.font_size = 14.0
-config.window_background_opacity = 0.85        -- transparency (0 = clear, 1 = opaque)
-config.macos_window_background_blur = 30        -- blur behind the transparency (macOS)
-config.window_decorations = "RESIZE"
+config.window_background_opacity = 0.82            -- transparent to the desktop
+config.macos_window_background_blur = 40            -- macOS vibrancy behind it
+config.window_decorations = "TITLE | RESIZE"        -- close / minimize / zoom buttons
 config.window_padding = { left = 8, right = 8, top = 8, bottom = 6 }
-config.scrollback_lines = 50000                 -- room for long agent logs
+config.scrollback_lines = 50000
 config.enable_scroll_bar = true
 config.use_fancy_tab_bar = false
 config.tab_bar_at_bottom = true
-config.hide_tab_bar_if_only_one_tab = true
+config.hide_tab_bar_if_only_one_tab = false         -- keep tabs visible (the hierarchy)
+config.show_tab_index_in_tab_bar = true
 
--- WezTerm's native multiplexing is the daily driver (cmux-like). tmux stays available
--- on demand via LEADER+t (persistent sessions / firstmate). To instead always boot
--- straight into tmux, uncomment the next line:
--- config.default_prog = { "/bin/sh", "-lc", "tmux attach || tmux" }
-
--- ── Keybindings: CTRL+a leader (tmux/cmux muscle memory) ─────
-config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
-config.keys = {
-  -- CTRL+a CTRL+a sends a literal CTRL+a (start-of-line, or to a nested tmux)
-  { key = "a", mods = "LEADER|CTRL", action = act.SendKey { key = "a", mods = "CTRL" } },
-
-  -- splits (new pane keeps current dir) — | and - mirror the tmux.conf
-  { key = "|", mods = "LEADER|SHIFT", action = act.SplitHorizontal { domain = "CurrentPaneDomain" } },
-  { key = "-", mods = "LEADER",       action = act.SplitVertical   { domain = "CurrentPaneDomain" } },
-
-  -- pane navigation (vim hjkl)
-  { key = "h", mods = "LEADER", action = act.ActivatePaneDirection "Left" },
-  { key = "j", mods = "LEADER", action = act.ActivatePaneDirection "Down" },
-  { key = "k", mods = "LEADER", action = act.ActivatePaneDirection "Up" },
-  { key = "l", mods = "LEADER", action = act.ActivatePaneDirection "Right" },
-
-  -- pane management
-  { key = "x", mods = "LEADER", action = act.CloseCurrentPane { confirm = true } },
-  { key = "z", mods = "LEADER", action = act.TogglePaneZoomState },
-  { key = "[", mods = "LEADER", action = act.ActivateCopyMode },
-
-  -- tabs (cmux/tmux "windows")
-  { key = "c", mods = "LEADER", action = act.SpawnTab "CurrentPaneDomain" },
-  { key = "n", mods = "LEADER", action = act.ActivateTabRelative(1) },
-  { key = "p", mods = "LEADER", action = act.ActivateTabRelative(-1) },
-
-  -- resize mode: LEADER+r, then hjkl/arrows; Esc or Enter exits
-  { key = "r", mods = "LEADER", action = act.ActivateKeyTable { name = "resize_pane", one_shot = false } },
-
-  -- tmux on demand (persistence + firstmate)
-  { key = "t", mods = "LEADER", action = act.SpawnCommandInNewTab { args = { "/bin/sh", "-lc", "tmux attach || tmux" } } },
-
-  -- toggle transparency live
-  { key = "b", mods = "LEADER", action = act.EmitEvent "toggle-opacity" },
-
-  -- reload config
-  { key = "R", mods = "LEADER|SHIFT", action = act.ReloadConfiguration },
+config.colors = {
+  cursor_bg = ACCENT,
+  cursor_border = ACCENT,
+  cursor_fg = "#11111b",
+  split = ACCENT,                                  -- active pane divider
+  selection_bg = "#33415e",
+  tab_bar = {
+    background = "#11111b",
+    active_tab = { bg_color = ACCENT, fg_color = "#11111b" },
+    inactive_tab = { bg_color = "#181825", fg_color = "#9399b2" },
+    inactive_tab_hover = { bg_color = "#313244", fg_color = "#cdd6f4" },
+    new_tab = { bg_color = "#181825", fg_color = "#6c7086" },
+    new_tab_hover = { bg_color = "#313244", fg_color = "#cdd6f4" },
+  },
 }
 
--- LEADER + 1..9 jumps to tab N
+-- Right status: show the active PROJECT (workspace) + any active mode
+wezterm.on("update-right-status", function(window, _pane)
+  local ws = window:active_workspace()
+  local tbl = window:active_key_table()
+  local txt = "  project: " .. ws .. "  "
+  if tbl then txt = "  [" .. tbl .. "]" .. txt end
+  window:set_right_status(txt)
+end)
+
+-- Native multiplexing is the daily driver. tmux on demand (Cmd+Shift+T / LEADER+t).
+-- To always boot into tmux instead, uncomment:
+-- config.default_prog = { "/bin/sh", "-lc", "tmux attach || tmux" }
+
+-- ── Leader (pane layer) ─────────────────────────────────────
+config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
+
+config.keys = {
+  -- class: Cmd → PROJECTS (workspaces)
+  { key = "n", mods = "CMD", action = act.PromptInputLine {
+      description = wezterm.format {
+        { Attribute = { Intensity = "Bold" } },
+        { Foreground = { AnsiColor = "Fuchsia" } },
+        { Text = "New project (workspace) name:" },
+      },
+      action = wezterm.action_callback(function(window, pane, line)
+        if line and line ~= "" then
+          window:perform_action(act.SwitchToWorkspace { name = line }, pane)
+        end
+      end),
+  } },
+  { key = "p", mods = "CMD",       action = act.ShowLauncherArgs { flags = "FUZZY|WORKSPACES" } },
+  { key = "]", mods = "CMD|SHIFT", action = act.SwitchWorkspaceRelative(1) },
+  { key = "[", mods = "CMD|SHIFT", action = act.SwitchWorkspaceRelative(-1) },
+
+  -- class: Cmd → TABS
+  { key = "t", mods = "CMD", action = act.SpawnTab "CurrentPaneDomain" },
+  { key = "w", mods = "CMD", action = act.CloseCurrentTab { confirm = true } },
+  { key = "]", mods = "CMD", action = act.ActivateTabRelative(1) },
+  { key = "[", mods = "CMD", action = act.ActivateTabRelative(-1) },
+
+  -- window
+  { key = "Enter", mods = "CMD",       action = act.ToggleFullScreen },
+  { key = "t",     mods = "CMD|SHIFT", action = act.SpawnCommandInNewTab { args = { "/bin/sh", "-lc", "tmux attach || tmux" } } },
+
+  -- class: Leader → PANES (tmux muscle memory)
+  { key = "a", mods = "LEADER|CTRL",  action = act.SendKey { key = "a", mods = "CTRL" } },
+  { key = "|", mods = "LEADER|SHIFT", action = act.SplitHorizontal { domain = "CurrentPaneDomain" } },
+  { key = "-", mods = "LEADER",       action = act.SplitVertical   { domain = "CurrentPaneDomain" } },
+  { key = "h", mods = "LEADER",       action = act.ActivatePaneDirection "Left" },
+  { key = "j", mods = "LEADER",       action = act.ActivatePaneDirection "Down" },
+  { key = "k", mods = "LEADER",       action = act.ActivatePaneDirection "Up" },
+  { key = "l", mods = "LEADER",       action = act.ActivatePaneDirection "Right" },
+  { key = "x", mods = "LEADER",       action = act.CloseCurrentPane { confirm = true } },
+  { key = "z", mods = "LEADER",       action = act.TogglePaneZoomState },
+  { key = "[", mods = "LEADER",       action = act.ActivateCopyMode },
+  { key = "r", mods = "LEADER",       action = act.ActivateKeyTable { name = "resize_pane", one_shot = false } },
+  { key = "f", mods = "LEADER",       action = act.ToggleFullScreen },
+  { key = "b", mods = "LEADER",       action = act.EmitEvent "toggle-opacity" },
+  { key = "R", mods = "LEADER|SHIFT", action = act.ReloadConfiguration },
+  { key = "c", mods = "LEADER",       action = act.SpawnTab "CurrentPaneDomain" },
+  { key = "n", mods = "LEADER",       action = act.ActivateTabRelative(1) },
+  { key = "p", mods = "LEADER",       action = act.ActivateTabRelative(-1) },
+}
+
+-- Cmd + 1..9 jumps to tab N
 for i = 1, 9 do
-  table.insert(config.keys, { key = tostring(i), mods = "LEADER", action = act.ActivateTab(i - 1) })
+  table.insert(config.keys, { key = tostring(i), mods = "CMD", action = act.ActivateTab(i - 1) })
 end
 
 config.key_tables = {
@@ -86,15 +129,10 @@ config.key_tables = {
   },
 }
 
--- LEADER+b flips between the configured opacity and fully opaque
 wezterm.on("toggle-opacity", function(window, _pane)
-  local overrides = window:get_config_overrides() or {}
-  if overrides.window_background_opacity == nil then
-    overrides.window_background_opacity = 1.0
-  else
-    overrides.window_background_opacity = nil
-  end
-  window:set_config_overrides(overrides)
+  local o = window:get_config_overrides() or {}
+  if o.window_background_opacity == nil then o.window_background_opacity = 1.0 else o.window_background_opacity = nil end
+  window:set_config_overrides(o)
 end)
 
 return config
