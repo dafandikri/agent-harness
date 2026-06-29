@@ -1,0 +1,36 @@
+
+                  WezTerm — Keyboard Shortcuts
+ ══════════════════════════════════════════════════════════════
+   Cmd  = projects + tabs        Ctrl+a (leader) = panes
+
+   PROJECTS  (workspaces)
+     Cmd+N             new project  (prompts for a name)
+     Cmd+P             fuzzy project switcher
+     Cmd+Shift+[  / ]  previous / next project
+
+   TABS
+     Cmd+T             new tab
+     Cmd+W             close tab
+     Cmd+1 .. 9        jump to tab N
+     Cmd+[  / ]        previous / next tab
+
+   PANES   (press Ctrl+a first, then:)
+     |   split right            -   split down
+     h j k l                    move between panes
+     r  ->  h j k l             resize mode  (Esc / Enter exits)
+     z   zoom pane              x   close pane
+     [   copy mode              f   fullscreen
+     b   toggle transparency
+
+   WINDOW
+     Cmd+Enter         toggle fullscreen
+     Cmd+Shift+T       open tmux  (persistent sessions / firstmate)
+     Ctrl+a  /         this help
+     Ctrl+a  Shift+R   reload config
+
+   FILES
+     Ctrl+a  y         yazi file manager  (fuzzy find, preview, cd on quit)
+                       — or just type  y  at any shell prompt
+
+   Press  q  to close this help.
+ ══════════════════════════════════════════════════════════════

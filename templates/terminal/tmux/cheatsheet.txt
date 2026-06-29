@@ -1,0 +1,27 @@
+
+                   tmux — Keyboard Shortcuts
+ ══════════════════════════════════════════════════════════════
+   Prefix = Ctrl+b     (press it first, then:)
+
+   PROJECTS  (sessions)
+     N         new project  (prompts for a name)
+     s         list / switch projects
+
+   TABS  (windows)
+     c         new tab            &     close tab
+     n / p     next / prev tab    1..9  jump to tab N
+
+   PANES
+     | / -     split right / down
+     h j k l   move between panes
+     H J K L   resize  (repeatable)
+     z         zoom pane          x   close pane
+     [         copy mode
+
+   FILES
+     y         open yazi file manager  (fuzzy find, preview, cd on quit)
+
+     ? or /    this help          r   reload config
+
+   Press  q  to close this help.
+ ══════════════════════════════════════════════════════════════

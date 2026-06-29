@@ -11,10 +11,10 @@
     },
     {
       "name": "axi",
-      "source": "kunchenguid/lavish-axi",
+      "source": "kunchenguid/axi",
       "skill": "axi",
       "chapter": "Agent ergonomics (22:12)",
-      "purpose": "Authoring guidelines for token-efficient, agent-ergonomic CLI tools. Principles general; validated on Sonnet only.",
+      "purpose": "Agent eXperience Interface — 10 ergonomic standards for agent-facing CLIs (TOON output, minimal schemas, pre-computed aggregates, ambient session hooks, contextual disclosure, structured exit codes).",
       "loadBearing": false
     },
     {
