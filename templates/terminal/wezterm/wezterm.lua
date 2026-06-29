@@ -18,8 +18,9 @@ local ACCENT = "#4C8DFF"
 -- ── Appearance ──────────────────────────────────────────────
 config.color_scheme = "Catppuccin Mocha"          -- dark, colorful ANSI base
 config.font_size = 14.0
-config.window_background_opacity = 0.82            -- transparent to the desktop
-config.macos_window_background_blur = 40            -- macOS vibrancy behind it
+config.window_background_opacity = 0.75            -- Liquid Glass: more see-through
+config.macos_window_background_blur = 80            -- Liquid Glass: heavy frosted blur
+config.inactive_pane_hsb = { saturation = 0.9, brightness = 0.65 }  -- depth between panes
 config.window_decorations = "TITLE | RESIZE"        -- close / minimize / zoom buttons
 config.window_padding = { left = 8, right = 8, top = 8, bottom = 6 }
 config.scrollback_lines = 50000
@@ -61,7 +62,16 @@ end)
 -- ── Leader (pane layer) ─────────────────────────────────────
 config.leader = { key = "a", mods = "CTRL", timeout_milliseconds = 1000 }
 
+-- Shortcut help (LEADER+/ or Cmd+/) — pages keys-help.txt in a new tab; q closes it
+local help_action = act.SpawnCommandInNewTab {
+  args = { "/bin/sh", "-lc", "less -R '" .. wezterm.config_dir .. "/keys-help.txt'" },
+}
+
 config.keys = {
+  { key = "/", mods = "LEADER", action = help_action },
+  { key = "/", mods = "CMD",    action = help_action },
+  -- yazi file manager: runs the shell `y` function in this pane (fuzzy nav + cd on quit)
+  { key = "y", mods = "LEADER", action = act.SendString "y\n" },
   -- class: Cmd → PROJECTS (workspaces)
   { key = "n", mods = "CMD", action = act.PromptInputLine {
       description = wezterm.format {
